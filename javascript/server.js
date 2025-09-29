@@ -2,6 +2,17 @@ const express = require('express');
 const app = express();
 const PORT= 3000;
 const userRouter = require('./routes/user');
+const multer = require("multer");
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'uploads/'); // 保存先ディレクトリ
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    cb(null, file.originalname);
+  }
+});
+const upload = multer({ storage }); // ファイルの保存先ディレクトリ
 
 app.use(myLogger);//一番上に書くこと！
 
@@ -38,5 +49,10 @@ function myLogger(req, res, next) {
   console.log(req.originalUrl);
   next(); //実行を止めない
 }
+
+//ファイルの保存
+app.post('/upload',upload.single('file'),(req,res) =>{
+  res.json(req.file);
+});
 
 app.listen(PORT, () => console.log(`サーバー動いたぜ`));
