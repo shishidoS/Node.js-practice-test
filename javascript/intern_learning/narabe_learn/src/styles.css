@@ -1,6 +1,24 @@
 * {
   box-sizing: border-box;
 }
+.square {
+  margin-top: 3px;
+  font-size: medium;
+   background: #f56500;
+  background-color: #eb6100;
+  border-bottom: 5px solid #b84c00;
+  -webkit-box-shadow: 0 3px 5px rgba(0, 0, 0, .3);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .3);
+}
+.sq {
+  font-size: medium;
+  background: #f56500;
+  background-color: #eb6100;
+  border-bottom: 5px solid #b84c00;
+  -webkit-box-shadow: 0 3px 5px rgba(0, 0, 0, .3);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .3);
+}
+
 
 body {
   font-family: sans-serif;
@@ -52,6 +70,7 @@ ul {
 
 body {
   font-family: sans-serif;
+  background-color: #999;
   margin: 20px;
   padding: 0;
 }
@@ -87,4 +106,59 @@ body {
 
 .game-info {
   margin-left: 20px;
+}
+
+/* 既存のスタイルに追加 */
+
+.asobi-container {
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.asobi-container.dark {
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+.tablist{
+  margin-top: 10px;
+  margin-bottom: 10px;
+  width:50%
+}
+.theme-toggle {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  background: #4ecdc4;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.theme-toggle:hover {
+  background: #45a29e;
+}
+
+.dashboard h3 {
+  margin: 0 0 10px 0;
+  color: inherit;
+}
+
+.dashboard p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.dark .theme-toggle {
+  background: #ff6b6b;
+}
+
+.dark .theme-toggle:hover {
+  background: #ee5a52;
+}
+.twee{
+  background-color: aqua;
 }
